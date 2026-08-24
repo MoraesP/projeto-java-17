@@ -1,0 +1,14 @@
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/application/ValidadorItensDuplicados.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/application/ValidadorPedido.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/application/ValidadorQuantidadeMaximaPorItem.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/application/ValidadorValorMinimo.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/Cancelado.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/Enviado.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/ItemPedido.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/Pago.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/Pedido.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/PedidoCriado.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/PedidoRepository.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/PedidoResult.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/Pendente.java
+/Users/pedro/desenvolvimento/Projeto Guiado 1/pedidos-app/pedido/src/main/java/com/pedidos/pedido/domain/StatusPedido.java

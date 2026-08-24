@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.pedidos</groupId>
+        <artifactId>pedidos-app</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>app</artifactId>
+    <name>app</name>
+    <description>Módulo executável — agrega todos os contextos num único deploy (monólito modular)</description>
+
+    <!--
+        Este é o único módulo "packaging=jar" que vira um artefato executável.
+        Os outros (shared-kernel, catalogo, pedido, estoque, pagamento) também
+        geram .jar, mas são bibliotecas — o "app" depende de todos eles e o
+        plugin spring-boot-maven-plugin (abaixo) empacota tudo junto num único
+        .jar "gordo" (fat jar) com todas as dependências embutidas, pronto para
+        rodar com `java -jar`.
+    -->
+    <dependencies>
+        <dependency>
+            <groupId>com.pedidos</groupId>
+            <artifactId>shared-kernel</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.pedidos</groupId>
+            <artifactId>catalogo</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.pedidos</groupId>
+            <artifactId>pedido</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.pedidos</groupId>
+            <artifactId>estoque</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.pedidos</groupId>
+            <artifactId>pagamento</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>pedidos-app</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

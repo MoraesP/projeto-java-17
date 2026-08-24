@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.pedidos</groupId>
+    <artifactId>pedidos-app</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>pedidos-app</name>
+    <description>Sistema de Gestão de Pedidos — monólito modular (Projeto Guiado, Fase 1)</description>
+
+    <modules>
+        <module>shared-kernel</module>
+        <module>catalogo</module>
+        <module>pedido</module>
+        <module>estoque</module>
+        <module>pagamento</module>
+        <module>app</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring-boot.version>4.1.1</spring-boot.version>
+    </properties>
+
+    <!--
+        Não usamos <parent>spring-boot-starter-parent</parent> porque o pom raiz
+        já é o parent dos nossos próprios módulos (catalogo, pedido, estoque...).
+        Maven só permite um <parent> por pom. Para não perder o gerenciamento de
+        versões do Spring Boot (a lista enorme de "qual versão de cada lib combina
+        com qual"), importamos o BOM (Bill of Materials) dele aqui via
+        dependencyManagement + scope=import. Todo módulo filho herda essas versões
+        sem precisar declarar <version> em cada dependência do Spring.
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <release>${java.version}</release>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
