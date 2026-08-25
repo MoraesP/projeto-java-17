@@ -45,6 +45,11 @@ public class Pedido {
         return pedido;
     }
 
+    public static Pedido reconstituir(PedidoId id, Email clienteEmail, Endereco enderecoEntrega,
+            List<ItemPedido> itens, StatusPedido status) {
+        return new Pedido(id, clienteEmail, enderecoEntrega, List.copyOf(itens), status);
+    }
+
     public void pagar() {
         this.status = this.status.pagar();
     }
